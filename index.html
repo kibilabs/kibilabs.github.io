@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KIBI Labs | Digital Product Studio</title>
+    <meta name="description" content="A digital product studio focused on crafting high-performance apps and software.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            /* DARK MODE (Default) */
+            --bg-color: #0d1117; 
+            --bg-secondary: #161b22; /* Slightly lighter for sections */
+            --text-main: #c9d1d9;
+            --text-highlight: #ffffff;
+            --text-sub: #8b949e;
+            --accent: #58a6ff;
+            --accent-gradient: linear-gradient(90deg, #58a6ff, #a371f7);
+            --border: #30363d;
+            --nav-bg: rgba(13, 17, 23, 0.85);
+            --shadow: rgba(0,0,0,0.5);
+        }
+
+        /* LIGHT MODE */
+        body.light-mode {
+            --bg-color: #ffffff;
+            --bg-secondary: #f6f8fa;
+            --text-main: #24292f;
+            --text-highlight: #0969da;
+            --text-sub: #57606a;
+            --accent: #0969da;
+            --accent-gradient: linear-gradient(90deg, #0969da, #8a63d2);
+            --border: #d0d7de;
+            --nav-bg: rgba(255, 255, 255, 0.85);
+            --shadow: rgba(0,0,0,0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            overflow-x: hidden;
+        }
+
+        /* --- Utilities --- */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        .section-padding { padding: 5rem 0; }
+        .text-center { text-align: center; }
+        .flex-center { display: flex; align-items: center; justify-content: center; }
+
+        h2 {
+            font-size: 2.5rem;
+            color: var(--text-highlight);
+            margin-bottom: 1rem;
+            letter-spacing: -1px;
+        }
+        
+        .sub-header {
+            font-size: 1.1rem;
+            color: var(--text-sub);
+            max-width: 600px;
+            margin: 0 auto 3rem auto;
+        }
+
+        /* --- Navigation --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1rem 2rem;
+            background: var(--nav-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            color: var(--text-highlight);
+            font-size: 1.2rem;
+            text-decoration: none;
+        }
+
+        .nav-logo img {
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover { color: var(--accent); }
+
+        /* Mobile Nav fix */
+        @media(max-width: 768px) {
+            .nav-links { display: none; } /* Hidden on mobile for simplicity */
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            padding-top: 10rem;
+            padding-bottom: 6rem;
+            text-align: center;
+        }
+
+        .hero-logo-large {
+            width: 140px;
+            border-radius: 24px;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px var(--shadow);
+            border: 1px solid var(--border);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            color: var(--text-highlight);
+            letter-spacing: -1.5px;
+        }
+
+        .gradient-text {
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-sub);
+            max-width: 700px;
+            margin: 0 auto 2.5rem auto;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            background: var(--accent);
+            color: #ffffff;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(88, 166, 255, 0.3);
+        }
+
+        /* --- Social Bar --- */
+        .social-bar {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 4rem;
+        }
+        .social-icon {
+            color: var(--text-sub);
+            font-size: 1.5rem;
+            transition: color 0.3s;
+        }
+        .social-icon:hover { color: var(--accent); }
+
+        /* --- Services Grid --- */
+        .bg-alt { background-color: var(--bg-secondary); }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--bg-color);
+            padding: 2rem;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+        }
+
+        .card-icon {
+            font-size: 2rem;
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+        }
+
+        .card h3 { color: var(--text-highlight); margin-bottom: 1rem; }
+        .card p { color: var(--text-sub); font-size: 0.95rem; }
+
+        /* --- Process Section --- */
+        .process-steps {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .step {
+            flex: 1;
+            min-width: 250px;
+            text-align: center;
+            position: relative;
+        }
+
+        .step-number {
+            font-size: 4rem;
+            font-weight: 800;
+            color: var(--border);
+            opacity: 0.5;
+            margin-bottom: -20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .step-content {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            padding: 2rem 1.5rem;
+            border-radius: 12px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .step-content h4 { color: var(--text-highlight); margin-bottom: 0.5rem; }
+
+        /* --- Tech Stack --- */
+        .tech-icons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 3rem;
+            font-size: 3rem;
+            color: var(--text-sub);
+            opacity: 0.7;
+        }
+        .tech-icons i:hover { color: var(--accent); opacity: 1; transition: 0.3s; }
+
+        /* --- Footer --- */
+        footer {
+            background-color: var(--bg-secondary);
+            padding: 4rem 2rem;
+            text-align: center;
+            border-top: 1px solid var(--border);
+            color: var(--text-sub);
+        }
+
+        /* --- Theme Toggle --- */
+        .theme-toggle {
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            background: var(--bg-color);
+            transition: 0.3s;
+        }
+        .theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
+
+        /* --- Animation --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media(max-width: 600px) {
+            .hero h1 { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#" class="nav-logo">
+            <img src="kibilabs.png" alt="Logo">
+            KIBI Labs
+        </a>
+        <div class="nav-links">
+            <a href="#services">Services</a>
+            <a href="#process">Process</a>
+            <a href="#tech">Tech</a>
+            <a href="mailto:labskibi@gmail.com">Contact</a>
+        </div>
+        <div class="theme-toggle" id="theme-toggle">
+            <i class="fas fa-sun"></i>
+        </div>
+    </nav>
+
+    <section class="hero container">
+        <img src="kibilabs.png" alt="KIBI Labs" class="hero-logo-large reveal">
+        <h1 class="reveal">Building the Future of <br> <span class="gradient-text">Digital Products</span></h1>
+        <p class="reveal">We design and engineer high-performance mobile apps and software solutions for startups and enterprise clients.</p>
+        
+        <div class="social-bar reveal">
+            <a href="https://github.com/kibilabs" class="social-icon"><i class="fab fa-github"></i></a>
+            <a href="https://twitter.com/kibilabs" class="social-icon"><i class="fa-brands fa-twitter"></i></a>
+            <a href="https://linkedin.com/company/kibilabs" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+            <a href="https://instagram.com/kibilabs" class="social-icon"><i class="fab fa-instagram"></i></a>
+        </div>
+
+        <a href="mailto:labskibi@gmail.com" class="cta-btn reveal">Start a Project</a>
+    </section>
+
+    <section id="services" class="section-padding bg-alt">
+        <div class="container">
+            <div class="text-center reveal">
+                <h2>Our Expertise</h2>
+                <p class="sub-header">We don't just write code; we build sustainable digital businesses.</p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="card reveal">
+                    <div class="card-icon"><i class="fas fa-mobile-alt"></i></div>
+                    <h3>App Development</h3>
+                    <p>Native iOS, Android, and Cross-platform (Flutter/React Native) development ensuring 60fps performance.</p>
+                </div>
+                <div class="card reveal">
+                    <div class="card-icon"><i class="fas fa-code"></i></div>
+                    <h3>Web Platforms</h3>
+                    <p>Scalable web applications using modern frameworks like React, Next.js, and Node.js.</p>
+                </div>
+                <div class="card reveal">
+                    <div class="card-icon"><i class="fas fa-paint-brush"></i></div>
+                    <h3>UI/UX Design</h3>
+                    <p>User-centric design that looks beautiful and converts users into customers.</p>
+                </div>
+                <div class="card reveal">
+                    <div class="card-icon"><i class="fas fa-cloud"></i></div>
+                    <h3>Cloud Infrastructure</h3>
+                    <p>Secure backend architecture on AWS, Google Cloud, and Firebase.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="process" class="section-padding">
+        <div class="container">
+            <div class="text-center reveal">
+                <h2>How We Work</h2>
+                <p class="sub-header">From napkin sketch to App Store launch.</p>
+            </div>
+
+            <div class="process-steps">
+                <div class="step reveal">
+                    <div class="step-number">01</div>
+                    <div class="step-content">
+                        <h4>Discover</h4>
+                        <p>We analyze your requirements and market fit.</p>
+                    </div>
+                </div>
+                <div class="step reveal">
+                    <div class="step-number">02</div>
+                    <div class="step-content">
+                        <h4>Design</h4>
+                        <p>Wireframes and high-fidelity UI prototypes.</p>
+                    </div>
+                </div>
+                <div class="step reveal">
+                    <div class="step-number">03</div>
+                    <div class="step-content">
+                        <h4>Build</h4>
+                        <p>Agile development with regular updates.</p>
+                    </div>
+                </div>
+                <div class="step reveal">
+                    <div class="step-number">04</div>
+                    <div class="step-content">
+                        <h4>Launch</h4>
+                        <p>Deployment to stores and post-launch support.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="tech" class="section-padding bg-alt">
+        <div class="container text-center reveal">
+            <h2>Powered By Modern Tech</h2>
+            <p class="sub-header">We use the latest tools to ensure scalability.</p>
+            <div class="tech-icons">
+                <i class="fab fa-react" title="React"></i>
+                <i class="fab fa-js" title="JavaScript"></i>
+                <i class="fab fa-python" title="Python"></i>
+                <i class="fab fa-apple" title="iOS"></i>
+                <i class="fab fa-android" title="Android"></i>
+                <i class="fab fa-aws" title="AWS"></i>
+                <i class="fab fa-docker" title="Docker"></i>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <h3>KIBI Labs</h3>
+            <p>Based in Australia, shipping globally.</p>
+            <br>
+            <p>&copy; 2025 KIBI Labs. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Theme Toggle Logic
+        const toggleBtn = document.getElementById('theme-toggle');
+        const icon = toggleBtn.querySelector('i');
+        const body = document.body;
+        const currentTheme = localStorage.getItem('theme');
+
+        if (currentTheme === 'light') {
+            body.classList.add('light-mode');
+            icon.classList.remove('fa-sun');
+            icon.classList.add('fa-moon');
+        }
+
+        toggleBtn.addEventListener('click', () => {
+            body.classList.toggle('light-mode');
+            if (body.classList.contains('light-mode')) {
+                icon.classList.remove('fa-sun');
+                icon.classList.add('fa-moon');
+                localStorage.setItem('theme', 'light');
+            } else {
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+                localStorage.setItem('theme', 'dark');
+            }
+        });
+
+        // Scroll Animation Logic
+        window.addEventListener('scroll', reveal);
+
+        function reveal() {
+            var reveals = document.querySelectorAll('.reveal');
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var revealTop = reveals[i].getBoundingClientRect().top;
+                var revealPoint = 150;
+
+                if (revealTop < windowHeight - revealPoint) {
+                    reveals[i].classList.add('active');
+                }
+            }
+        }
+        
+        // Trigger once on load
+        reveal();
+    </script>
+
+</body>
+</html>
